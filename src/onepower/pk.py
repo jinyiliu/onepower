@@ -62,11 +62,25 @@ class PowerSpectrumResult:
     A helper class to attach the power spectrum outputs as atributes
     """
 
-    def __init__(self, pk_1h=None, pk_2h=None, pk_tot=None, galaxy_linear_bias=None):
+    def __init__(
+            self,
+            pk_1h=None,
+            pk_2h=None,
+            pk_tot=None,
+            galaxy_linear_bias=None,
+            pk_cm_1h=None,
+            pk_sm_1h=None,
+            pk_cm_2h=None,
+            pk_sm_2h=None,
+    ):
         self.pk_1h = pk_1h
         self.pk_2h = pk_2h
         self.pk_tot = pk_tot
         self.galaxy_linear_bias = galaxy_linear_bias
+        self.pk_cm_1h = pk_cm_1h
+        self.pk_sm_1h = pk_sm_1h
+        self.pk_cm_2h = pk_cm_2h
+        self.pk_sm_2h = pk_sm_2h
 
 
 class Spectra(HaloModelIngredients):
@@ -2068,6 +2082,10 @@ class Spectra(HaloModelIngredients):
             pk_2h=pk_2h,
             pk_tot=pk_tot,
             galaxy_linear_bias=galaxy_linear_bias,
+            pk_cm_1h=pk_cm_1h,
+            pk_sm_1h=pk_sm_1h,
+            pk_cm_2h=pk_cm_2h,
+            pk_sm_2h=pk_sm_2h,
         )
 
     # --------------------------------  Alignment spectra specific funtions ------------------------------
