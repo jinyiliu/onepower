@@ -16,6 +16,7 @@ hod_settings_defaults = {
     'observables_file': None,
     'obs_min': np.atleast_1d(8.0),
     'obs_max': np.atleast_1d(12.0),
+    'dndlogmstar': None,
     'zmin': np.atleast_1d(0.0),
     'zmax': np.atleast_1d(0.2),
     'nz': 15,
@@ -268,6 +269,13 @@ class HaloOccupationDistribution(Component):
         else:
             obs_max = self.hod_settings['obs_max']
             return np.array([np.repeat(obs_max_i, self.nz) for obs_max_i in obs_max])
+
+    @property
+    def dndlogmstar(self):
+        if self.hod_settings['dndlogmstar'] is None:
+            return None
+        else:
+            return self.hod_settings['dndlogmstar'][:, np.newaxis, np.newaxis, :]
 
     def _mass_integral(self, hod):  # pragma: no cover
         """
@@ -996,7 +1004,10 @@ class Cacciato(HaloOccupationDistribution):
 
         :math:`\langle N_{\rm x}|M \rangle = \int_{O_{\rm low}}^{O_{\rm high}} \Phi_{\rm x}(O|M) {\rm d}O`
         """
-        N_cen = simpson(self.COF_cen, x=self.obs)
+        if self.dndlogmstar is not None:
+            N_cen = simpson(self.COF_cen * self.dndlogmstar, x=self.obs)
+        else:
+            N_cen = simpson(self.COF_cen, x=self.obs)
         if self.params['A_cen'] is not None:
             delta_pop_c = self.params['A_cen'] * np.fmin(N_cen, 1.0 - N_cen)
             N_cen = N_cen + delta_pop_c
@@ -1009,7 +1020,10 @@ class Cacciato(HaloOccupationDistribution):
 
         :math:`\langle N_{\rm x}|M \rangle = \int_{O_{\rm low}}^{O_{\rm high}} \Phi_{\rm x}(O|M) {\rm d}O`
         """
-        N_sat = simpson(self.COF_sat, x=self.obs)
+        if self.dndlogmstar is not None:
+            N_sat = simpson(self.COF_sat * self.dndlogmstar, x=self.obs)
+        else:
+            N_sat = simpson(self.COF_sat, x=self.obs)
         if self.params['A_sat'] is not None:
             delta_pop_s = self.params['A_sat'] * N_sat
             N_sat = N_sat + delta_pop_s
