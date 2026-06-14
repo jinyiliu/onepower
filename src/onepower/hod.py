@@ -967,12 +967,18 @@ class Cacciato(HaloOccupationDistribution):
         array_like
             observable given halo mass - SMHM relation
         """
-        mean_obs_c = (
-            self.Obs_norm_c
-            * (self.mass / self.M_char) ** self.params['g1']
-            / (1.0 + (self.mass / self.M_char))
-            ** (self.params['g1'] - self.params['g2'])
-        )
+        if self.params['g2'] == 'g1':
+            mean_obs_c = (
+                self.Obs_norm_c
+                * (self.mass / self.M_char) ** self.params['g1']
+            )
+        else:
+            mean_obs_c = (
+                self.Obs_norm_c
+                * (self.mass / self.M_char) ** self.params['g1']
+                / (1.0 + (self.mass / self.M_char))
+                ** (self.params['g1'] - self.params['g2'])
+            )
         return mean_obs_c
 
     @property
